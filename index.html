@@ -1,179 +1,553 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Trip Planner — Full</title>
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#06b6d4">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>🗺️ Trip Planner — Full</h1>
-        <div class="small">All stops imported from your Excel. Tap any Navigate button to open Google Maps or Waze.</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Trip Planner — Rich</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#06b6d4"><link rel="stylesheet" href="/styles.css"></head><body><div class="wrap">
+<div class="header"><div class="title">🗺️ Trip Planner — Pune → Hampi → Bangalore</div><div class="pill">Breakfast included at Hotel Mayura</div></div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+<div class="controls"><input id="search" class="search" placeholder="Search stops, places or notes"/><select id="filter" class="select"><option value="all">All</option><option value="planned">Planned</option><option value="confirmed">Confirmed</option><option value="done">Completed</option></select><button id="clear" class="map-btn">Clear Completed</button></div>
+<div class="card"><div class="small" style="font-weight:700">23 Oct</div>
+
+<div class="stop-card" data-card-id="1" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk1" data-card="1"></div>
+      <div><select class="select status-select" data-card="1"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">04:30 AM</div></div>
+      <div class="meta">Wagholi, Pune  • Confirmed</div>
+      <div class="meta">Notes: Start via Solapur Highway</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Wagholi,+Pune+Start+via+Solapur+Highway" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Wagholi, Pune Start via Solapur Highway">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Wagholi,%20Pune%20Start%20via%20Solapur%20Highway" target="_blank">Open in Waze</a>
       </div>
-      <div class="pill">Breakfast included at Hotel Mayura</div>
-    </header>
-<section class="card"><strong>23 Oct</strong><div style="margin-top:8px"><div class="stop" data-query="— Wagholi, Pune Start via Solapur Highway">
-<h3>— <span class="meta small">04:30 AM  • —</span></h3>
-<div class="meta">Wagholi, Pune  • Confirmed</div>
-<div class="meta">Notes: Start via Solapur Highway</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Wagholi,+Pune+Start+via+Solapur+Highway" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Wagholi, Pune Start via Solapur Highway">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Wagholi,%20Pune%20Start%20via%20Solapur%20Highway" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Vitthal Kamat Near Solapur Quick South Indian meal">
-<h3>Vitthal Kamat <span class="meta small">08:00 AM  • Breakfast</span></h3>
-<div class="meta">Near Solapur  • Planned</div>
-<div class="meta">Notes: Quick South Indian meal</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Vitthal+Kamat+Near+Solapur+Quick+South+Indian+meal" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Vitthal Kamat Near Solapur Quick South Indian meal">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Vitthal%20Kamat%20Near%20Solapur%20Quick%20South%20Indian%20meal" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Basaveshwar Khanavali Bijapur Veg thali">
-<h3>Basaveshwar Khanavali <span class="meta small">01:00 PM  • Lunch</span></h3>
-<div class="meta">Bijapur  • Planned</div>
-<div class="meta">Notes: Veg thali</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Basaveshwar+Khanavali+Bijapur+Veg+thali" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Basaveshwar Khanavali Bijapur Veg thali">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Basaveshwar%20Khanavali%20Bijapur%20Veg%20thali" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich break">
-<h3>Cafe Coffee Day <span class="meta small">04:30 PM  • Snack</span></h3>
-<div class="meta">Hospet Bypass  • Planned</div>
-<div class="meta">Notes: Coffee and sandwich break</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Day+Hospet+Bypass+Coffee+and+sandwich+break" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich break">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Cafe%20Coffee%20Day%20Hospet%20Bypass%20Coffee%20and%20sandwich%20break" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Hotel Mayura Bhuvaneshwari Hotel Mayura, Hampi KSRTC-run hotel (Breakfast included)">
-<h3>Hotel Mayura Bhuvaneshwari <span class="meta small">06:00 PM  • —</span></h3>
-<div class="meta">Hotel Mayura, Hampi  • Confirmed</div>
-<div class="meta">Notes: KSRTC-run hotel (Breakfast included)</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Bhuvaneshwari+Hotel+Mayura,+Hampi+KSRTC-run+hotel+(Breakfast+included)" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Hotel Mayura Bhuvaneshwari Hotel Mayura, Hampi KSRTC-run hotel (Breakfast included)">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Hotel%20Mayura%20Bhuvaneshwari%20Hotel%20Mayura,%20Hampi%20KSRTC-run%20hotel%20(Breakfast%20included)" target="_blank">Open in Waze</a></div></div>
-</div></section>
-
-<section class="card"><strong>24 Oct</strong><div style="margin-top:8px"><div class="stop" data-query="Hotel Mayura Included in stay">
-<h3>Hotel Mayura <span class="meta small">07:30 AM  • Breakfast</span></h3>
-<div class="meta">Hotel Mayura  • Confirmed</div>
-<div class="meta">Notes: Included in stay</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Included+in+stay" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Hotel Mayura Included in stay">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Hotel%20Mayura%20Included%20in%20stay" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Queen’s Bath Indo-Islamic architecture">
-<h3>— <span class="meta small">08:00 AM  • —</span></h3>
-<div class="meta">Queen’s Bath  • Planned</div>
-<div class="meta">Notes: Indo-Islamic architecture</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Queen’s+Bath+Indo-Islamic+architecture" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Queen’s Bath Indo-Islamic architecture">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Queen’s%20Bath%20Indo-Islamic%20architecture" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Mahanavami Dibba Royal platform">
-<h3>— <span class="meta small">08:45 AM  • —</span></h3>
-<div class="meta">Mahanavami Dibba  • Planned</div>
-<div class="meta">Notes: Royal platform</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Mahanavami+Dibba+Royal+platform" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Mahanavami Dibba Royal platform">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Mahanavami%20Dibba%20Royal%20platform" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Hazara Rama Temple Ramayana carvings">
-<h3>— <span class="meta small">09:30 AM  • —</span></h3>
-<div class="meta">Hazara Rama Temple  • Planned</div>
-<div class="meta">Notes: Ramayana carvings</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Hazara+Rama+Temple+Ramayana+carvings" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Hazara Rama Temple Ramayana carvings">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Hazara%20Rama%20Temple%20Ramayana%20carvings" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Zenana Enclosure Lotus Mahal, towers">
-<h3>— <span class="meta small">10:15 AM  • —</span></h3>
-<div class="meta">Zenana Enclosure  • Planned</div>
-<div class="meta">Notes: Lotus Mahal, towers</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Zenana+Enclosure+Lotus+Mahal,+towers" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Zenana Enclosure Lotus Mahal, towers">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Zenana%20Enclosure%20Lotus%20Mahal,%20towers" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Elephant Stables Domed chambers">
-<h3>— <span class="meta small">10:45 AM  • —</span></h3>
-<div class="meta">Elephant Stables  • Planned</div>
-<div class="meta">Notes: Domed chambers</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Elephant+Stables+Domed+chambers" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Elephant Stables Domed chambers">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Elephant%20Stables%20Domed%20chambers" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Gopi Café Gopi Guest House Café Juices, pancakes">
-<h3>Gopi Café <span class="meta small">11:00 AM  • Snack</span></h3>
-<div class="meta">Gopi Guest House Café  • Planned</div>
-<div class="meta">Notes: Juices, pancakes</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gopi+Café+Gopi+Guest+House+Café+Juices,+pancakes" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Gopi Café Gopi Guest House Café Juices, pancakes">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Gopi%20Café%20Gopi%20Guest%20House%20Café%20Juices,%20pancakes" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Mango Tree Mango Tree Restaurant Riverside thali">
-<h3>Mango Tree <span class="meta small">12:00 PM  • Lunch</span></h3>
-<div class="meta">Mango Tree Restaurant  • Planned</div>
-<div class="meta">Notes: Riverside thali</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Mango+Tree+Mango+Tree+Restaurant+Riverside+thali" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Mango Tree Mango Tree Restaurant Riverside thali">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Mango%20Tree%20Mango%20Tree%20Restaurant%20Riverside%20thali" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Virupaksha Temple Active temple">
-<h3>— <span class="meta small">01:30 PM  • —</span></h3>
-<div class="meta">Virupaksha Temple  • Planned</div>
-<div class="meta">Notes: Active temple</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Virupaksha+Temple+Active+temple" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Virupaksha Temple Active temple">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Virupaksha%20Temple%20Active%20temple" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Krishna Temple Bazaar ruins">
-<h3>— <span class="meta small">02:30 PM  • —</span></h3>
-<div class="meta">Krishna Temple  • Planned</div>
-<div class="meta">Notes: Bazaar ruins</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Krishna+Temple+Bazaar+ruins" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Krishna Temple Bazaar ruins">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Krishna%20Temple%20Bazaar%20ruins" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Ganesha Monoliths Sasivekalu and Kadalekalu">
-<h3>— <span class="meta small">03:15 PM  • —</span></h3>
-<div class="meta">Ganesha Monoliths  • Planned</div>
-<div class="meta">Notes: Sasivekalu & Kadalekalu</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Ganesha+Monoliths+Sasivekalu+and+Kadalekalu" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Ganesha Monoliths Sasivekalu and Kadalekalu">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Ganesha%20Monoliths%20Sasivekalu%20and%20Kadalekalu" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Narasimha and Badavi Linga Iconic sculptures">
-<h3>— <span class="meta small">04:00 PM  • —</span></h3>
-<div class="meta">Narasimha & Badavi Linga  • Planned</div>
-<div class="meta">Notes: Iconic sculptures</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Narasimha+and+Badavi+Linga+Iconic+sculptures" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Narasimha and Badavi Linga Iconic sculptures">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Narasimha%20and%20Badavi%20Linga%20Iconic%20sculptures" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Tungabhadra River Scenic boat experience">
-<h3>— <span class="meta small">05:00 PM  • —</span></h3>
-<div class="meta">Tungabhadra River  • Planned</div>
-<div class="meta">Notes: Scenic boat experience</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Tungabhadra+River+Scenic+boat+experience" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Tungabhadra River Scenic boat experience">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Tungabhadra%20River%20Scenic%20boat%20experience" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Laughing Buddha Laughing Buddha Café Coffee, sandwiches">
-<h3>Laughing Buddha <span class="meta small">06:30 PM  • Snack</span></h3>
-<div class="meta">Laughing Buddha Café  • Planned</div>
-<div class="meta">Notes: Coffee, sandwiches</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Laughing+Buddha+Laughing+Buddha+Café+Coffee,+sandwiches" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Laughing Buddha Laughing Buddha Café Coffee, sandwiches">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Laughing%20Buddha%20Laughing%20Buddha%20Café%20Coffee,%20sandwiches" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Hotel Mayura Rest and prep">
-<h3>— <span class="meta small">07:00 PM  • —</span></h3>
-<div class="meta">Hotel Mayura  • Confirmed</div>
-<div class="meta">Notes: Rest and prep</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Hotel+Mayura+Rest+and+prep" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Hotel Mayura Rest and prep">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Hotel%20Mayura%20Rest%20and%20prep" target="_blank">Open in Waze</a></div></div>
-</div></section>
-
-<section class="card"><strong>25 Oct</strong><div style="margin-top:8px"><div class="stop" data-query="Hotel Mayura Included in stay">
-<h3>Hotel Mayura <span class="meta small">07:30 AM  • Breakfast</span></h3>
-<div class="meta">Hotel Mayura  • Confirmed</div>
-<div class="meta">Notes: Included in stay</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Included+in+stay" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Hotel Mayura Included in stay">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Hotel%20Mayura%20Included%20in%20stay" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Hotel Mayura After breakfast">
-<h3>— <span class="meta small">08:00 AM  • —</span></h3>
-<div class="meta">Hotel Mayura  • Confirmed</div>
-<div class="meta">Notes: After breakfast</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Hotel+Mayura+After+breakfast" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Hotel Mayura After breakfast">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Hotel%20Mayura%20After%20breakfast" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="— Anjanadri Hills Hanuman birthplace">
-<h3>— <span class="meta small">09:00 AM  • —</span></h3>
-<div class="meta">Anjanadri Hills  • Planned</div>
-<div class="meta">Notes: Hanuman birthplace</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=—+Anjanadri+Hills+Hanuman+birthplace" target="_blank">Open in Google Maps</a><a class="map-link" data-query="— Anjanadri Hills Hanuman birthplace">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=—%20Anjanadri%20Hills%20Hanuman%20birthplace" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich">
-<h3>Cafe Coffee Day <span class="meta small">11:00 AM  • Snack</span></h3>
-<div class="meta">Hospet Bypass  • Planned</div>
-<div class="meta">Notes: Coffee and sandwich</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Day+Hospet+Bypass+Coffee+and+sandwich" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Cafe%20Coffee%20Day%20Hospet%20Bypass%20Coffee%20and%20sandwich" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Kamat Upachar Chitradurga South Indian thali">
-<h3>Kamat Upachar <span class="meta small">02:00 PM  • Lunch</span></h3>
-<div class="meta">Chitradurga  • Planned</div>
-<div class="meta">Notes: South Indian thali</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamat+Upachar+Chitradurga+South+Indian+thali" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Kamat Upachar Chitradurga South Indian thali">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Kamat%20Upachar%20Chitradurga%20South%20Indian%20thali" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Vasudev Adiga’s Tumkur Idlis, juices">
-<h3>Vasudev Adiga’s <span class="meta small">04:30 PM  • Snack</span></h3>
-<div class="meta">Tumkur  • Planned</div>
-<div class="meta">Notes: Idlis, juices</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Vasudev+Adiga’s+Tumkur+Idlis,+juices" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Vasudev Adiga’s Tumkur Idlis, juices">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Vasudev%20Adiga’s%20Tumkur%20Idlis,%20juices" target="_blank">Open in Waze</a></div></div>
-<div class="stop" data-query="Empire Restaurant BTM Layout, Bangalore Biryani, kebabs">
-<h3>Empire Restaurant <span class="meta small">07:00 PM  • Dinner</span></h3>
-<div class="meta">BTM Layout, Bangalore  • Planned</div>
-<div class="meta">Notes: Biryani, kebabs</div>
-<div class="actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Empire+Restaurant+BTM+Layout,+Bangalore+Biryani,+kebabs" target="_blank">Open in Google Maps</a><a class="map-link" data-query="Empire Restaurant BTM Layout, Bangalore Biryani, kebabs">Start Navigation</a><a class="map-link" href="https://waze.com/ul?&q=Empire%20Restaurant%20BTM%20Layout,%20Bangalore%20Biryani,%20kebabs" target="_blank">Open in Waze</a></div></div>
-</div></section>
-
-
-    <section class="card">
-      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
-        <div>
-          <div class="small">Tip: open a navigation link on your phone BEFORE connecting to Android Auto — Google Maps will take over in the car.</div>
-          <div class="small">Install PWA for 1-tap access.</div>
-        </div>
-        <div style="text-align:right">
-          <div id="qr" class="qr"></div>
-          <div class="small" style="margin-top:6px">Scan to open on phone</div>
-          <div style="margin-top:8px"><button id="installBtn" onclick="promptInstall()" style="display:none;padding:8px 10px;border-radius:8px;background:#06b6d4;color:#042030;border:none;font-weight:600">Install PWA</button></div>
-        </div>
-      </div>
-    </section>
-    <div class="footer">Made for Android Auto use — large buttons and map intents. All items were imported from your uploaded Excel itinerary.</div>
+    </div>
   </div>
-  <script src="/script.js"></script>
-</body>
-</html>
+</div>
+
+
+<div class="stop-card" data-card-id="2" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk2" data-card="2"></div>
+      <div><select class="select status-select" data-card="2"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Vitthal Kamat</div><div class="small">08:00 AM</div></div>
+      <div class="meta">Near Solapur  • Planned</div>
+      <div class="meta">Notes: Quick South Indian meal</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Vitthal+Kamat+Near+Solapur+Quick+South+Indian+meal" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Vitthal Kamat Near Solapur Quick South Indian meal">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Vitthal%20Kamat%20Near%20Solapur%20Quick%20South%20Indian%20meal" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="3" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk3" data-card="3"></div>
+      <div><select class="select status-select" data-card="3"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Basaveshwar Khanavali</div><div class="small">01:00 PM</div></div>
+      <div class="meta">Bijapur  • Planned</div>
+      <div class="meta">Notes: Veg thali</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Basaveshwar+Khanavali+Bijapur+Veg+thali" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Basaveshwar Khanavali Bijapur Veg thali">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Basaveshwar%20Khanavali%20Bijapur%20Veg%20thali" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="4" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk4" data-card="4"></div>
+      <div><select class="select status-select" data-card="4"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Cafe Coffee Day</div><div class="small">04:30 PM</div></div>
+      <div class="meta">Hospet Bypass  • Planned</div>
+      <div class="meta">Notes: Coffee and sandwich break</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Day+Hospet+Bypass+Coffee+and+sandwich+break" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich break">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Cafe%20Coffee%20Day%20Hospet%20Bypass%20Coffee%20and%20sandwich%20break" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="5" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk5" data-card="5"></div>
+      <div><select class="select status-select" data-card="5"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Hotel Mayura Bhuvaneshwari</div><div class="small">06:00 PM</div></div>
+      <div class="meta">Hotel Mayura, Hampi  • Confirmed</div>
+      <div class="meta">Notes: KSRTC-run hotel (Breakfast included)</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Bhuvaneshwari+Hotel+Mayura,+Hampi+KSRTC-run+hotel+(Breakfast+included)" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Hotel Mayura Bhuvaneshwari Hotel Mayura, Hampi KSRTC-run hotel (Breakfast included)">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Hotel%20Mayura%20Bhuvaneshwari%20Hotel%20Mayura,%20Hampi%20KSRTC-run%20hotel%20(Breakfast%20included)" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="card"><div class="small" style="font-weight:700">24 Oct</div>
+
+<div class="stop-card" data-card-id="6" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk6" data-card="6"></div>
+      <div><select class="select status-select" data-card="6"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Hotel Mayura</div><div class="small">07:30 AM</div></div>
+      <div class="meta">Hotel Mayura  • Confirmed</div>
+      <div class="meta">Notes: Included in stay</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Included+in+stay" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Hotel Mayura Included in stay">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Hotel%20Mayura%20Included%20in%20stay" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="7" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk7" data-card="7"></div>
+      <div><select class="select status-select" data-card="7"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">08:00 AM</div></div>
+      <div class="meta">Queen’s Bath  • Planned</div>
+      <div class="meta">Notes: Indo-Islamic architecture</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Queen’s+Bath+Indo-Islamic+architecture" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Queen’s Bath Indo-Islamic architecture">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Queen’s%20Bath%20Indo-Islamic%20architecture" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="8" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk8" data-card="8"></div>
+      <div><select class="select status-select" data-card="8"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">08:45 AM</div></div>
+      <div class="meta">Mahanavami Dibba  • Planned</div>
+      <div class="meta">Notes: Royal platform</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Mahanavami+Dibba+Royal+platform" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Mahanavami Dibba Royal platform">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Mahanavami%20Dibba%20Royal%20platform" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="9" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk9" data-card="9"></div>
+      <div><select class="select status-select" data-card="9"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">09:30 AM</div></div>
+      <div class="meta">Hazara Rama Temple  • Planned</div>
+      <div class="meta">Notes: Ramayana carvings</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Hazara+Rama+Temple+Ramayana+carvings" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Hazara Rama Temple Ramayana carvings">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Hazara%20Rama%20Temple%20Ramayana%20carvings" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="10" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk10" data-card="10"></div>
+      <div><select class="select status-select" data-card="10"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">10:15 AM</div></div>
+      <div class="meta">Zenana Enclosure  • Planned</div>
+      <div class="meta">Notes: Lotus Mahal, towers</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Zenana+Enclosure+Lotus+Mahal,+towers" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Zenana Enclosure Lotus Mahal, towers">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Zenana%20Enclosure%20Lotus%20Mahal,%20towers" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="11" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk11" data-card="11"></div>
+      <div><select class="select status-select" data-card="11"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">10:45 AM</div></div>
+      <div class="meta">Elephant Stables  • Planned</div>
+      <div class="meta">Notes: Domed chambers</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Elephant+Stables+Domed+chambers" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Elephant Stables Domed chambers">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Elephant%20Stables%20Domed%20chambers" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="12" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk12" data-card="12"></div>
+      <div><select class="select status-select" data-card="12"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Gopi Café</div><div class="small">11:00 AM</div></div>
+      <div class="meta">Gopi Guest House Café  • Planned</div>
+      <div class="meta">Notes: Juices, pancakes</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Gopi+Café+Gopi+Guest+House+Café+Juices,+pancakes" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Gopi Café Gopi Guest House Café Juices, pancakes">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Gopi%20Café%20Gopi%20Guest%20House%20Café%20Juices,%20pancakes" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="13" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk13" data-card="13"></div>
+      <div><select class="select status-select" data-card="13"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Mango Tree</div><div class="small">12:00 PM</div></div>
+      <div class="meta">Mango Tree Restaurant  • Planned</div>
+      <div class="meta">Notes: Riverside thali</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Mango+Tree+Mango+Tree+Restaurant+Riverside+thali" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Mango Tree Mango Tree Restaurant Riverside thali">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Mango%20Tree%20Mango%20Tree%20Restaurant%20Riverside%20thali" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="14" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk14" data-card="14"></div>
+      <div><select class="select status-select" data-card="14"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">01:30 PM</div></div>
+      <div class="meta">Virupaksha Temple  • Planned</div>
+      <div class="meta">Notes: Active temple</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Virupaksha+Temple+Active+temple" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Virupaksha Temple Active temple">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Virupaksha%20Temple%20Active%20temple" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="15" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk15" data-card="15"></div>
+      <div><select class="select status-select" data-card="15"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">02:30 PM</div></div>
+      <div class="meta">Krishna Temple  • Planned</div>
+      <div class="meta">Notes: Bazaar ruins</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Krishna+Temple+Bazaar+ruins" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Krishna Temple Bazaar ruins">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Krishna%20Temple%20Bazaar%20ruins" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="16" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk16" data-card="16"></div>
+      <div><select class="select status-select" data-card="16"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">03:15 PM</div></div>
+      <div class="meta">Ganesha Monoliths  • Planned</div>
+      <div class="meta">Notes: Sasivekalu & Kadalekalu</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Ganesha+Monoliths+Sasivekalu+and+Kadalekalu" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Ganesha Monoliths Sasivekalu and Kadalekalu">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Ganesha%20Monoliths%20Sasivekalu%20and%20Kadalekalu" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="17" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk17" data-card="17"></div>
+      <div><select class="select status-select" data-card="17"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">04:00 PM</div></div>
+      <div class="meta">Narasimha & Badavi Linga  • Planned</div>
+      <div class="meta">Notes: Iconic sculptures</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Narasimha+and+Badavi+Linga+Iconic+sculptures" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Narasimha and Badavi Linga Iconic sculptures">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Narasimha%20and%20Badavi%20Linga%20Iconic%20sculptures" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="18" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk18" data-card="18"></div>
+      <div><select class="select status-select" data-card="18"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">05:00 PM</div></div>
+      <div class="meta">Tungabhadra River  • Planned</div>
+      <div class="meta">Notes: Scenic boat experience</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Tungabhadra+River+Scenic+boat+experience" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Tungabhadra River Scenic boat experience">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Tungabhadra%20River%20Scenic%20boat%20experience" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="19" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk19" data-card="19"></div>
+      <div><select class="select status-select" data-card="19"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Laughing Buddha</div><div class="small">06:30 PM</div></div>
+      <div class="meta">Laughing Buddha Café  • Planned</div>
+      <div class="meta">Notes: Coffee, sandwiches</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Laughing+Buddha+Laughing+Buddha+Café+Coffee,+sandwiches" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Laughing Buddha Laughing Buddha Café Coffee, sandwiches">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Laughing%20Buddha%20Laughing%20Buddha%20Café%20Coffee,%20sandwiches" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="20" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk20" data-card="20"></div>
+      <div><select class="select status-select" data-card="20"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">07:00 PM</div></div>
+      <div class="meta">Hotel Mayura  • Confirmed</div>
+      <div class="meta">Notes: Rest and prep</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Hotel+Mayura+Rest+and+prep" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Hotel Mayura Rest and prep">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Hotel%20Mayura%20Rest%20and%20prep" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="card"><div class="small" style="font-weight:700">25 Oct</div>
+
+<div class="stop-card" data-card-id="21" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk21" data-card="21"></div>
+      <div><select class="select status-select" data-card="21"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Hotel Mayura</div><div class="small">07:30 AM</div></div>
+      <div class="meta">Hotel Mayura  • Confirmed</div>
+      <div class="meta">Notes: Included in stay</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mayura+Included+in+stay" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Hotel Mayura Included in stay">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Hotel%20Mayura%20Included%20in%20stay" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="22" data-status="confirmed">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk22" data-card="22"></div>
+      <div><select class="select status-select" data-card="22"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">08:00 AM</div></div>
+      <div class="meta">Hotel Mayura  • Confirmed</div>
+      <div class="meta">Notes: After breakfast</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Hotel+Mayura+After+breakfast" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Hotel Mayura After breakfast">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Hotel%20Mayura%20After%20breakfast" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="23" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk23" data-card="23"></div>
+      <div><select class="select status-select" data-card="23"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">—</div><div class="small">09:00 AM</div></div>
+      <div class="meta">Anjanadri Hills  • Planned</div>
+      <div class="meta">Notes: Hanuman birthplace</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=—+Anjanadri+Hills+Hanuman+birthplace" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="— Anjanadri Hills Hanuman birthplace">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=—%20Anjanadri%20Hills%20Hanuman%20birthplace" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="24" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk24" data-card="24"></div>
+      <div><select class="select status-select" data-card="24"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Cafe Coffee Day</div><div class="small">11:00 AM</div></div>
+      <div class="meta">Hospet Bypass  • Planned</div>
+      <div class="meta">Notes: Coffee and sandwich</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Day+Hospet+Bypass+Coffee+and+sandwich" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Cafe Coffee Day Hospet Bypass Coffee and sandwich">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Cafe%20Coffee%20Day%20Hospet%20Bypass%20Coffee%20and%20sandwich" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="25" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk25" data-card="25"></div>
+      <div><select class="select status-select" data-card="25"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Kamat Upachar</div><div class="small">02:00 PM</div></div>
+      <div class="meta">Chitradurga  • Planned</div>
+      <div class="meta">Notes: South Indian thali</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kamat+Upachar+Chitradurga+South+Indian+thali" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Kamat Upachar Chitradurga South Indian thali">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Kamat%20Upachar%20Chitradurga%20South%20Indian%20thali" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="26" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk26" data-card="26"></div>
+      <div><select class="select status-select" data-card="26"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Vasudev Adiga’s</div><div class="small">04:30 PM</div></div>
+      <div class="meta">Tumkur  • Planned</div>
+      <div class="meta">Notes: Idlis, juices</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Vasudev+Adiga’s+Tumkur+Idlis,+juices" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Vasudev Adiga’s Tumkur Idlis, juices">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Vasudev%20Adiga’s%20Tumkur%20Idlis,%20juices" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="stop-card" data-card-id="27" data-status="planned">
+  <div class="stop-row">
+    <div class="left">
+      <div><input type="checkbox" class="chk" id="chk27" data-card="27"></div>
+      <div><select class="select status-select" data-card="27"><option value="planned">Planned</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+    </div>
+    <div class="details">
+      <div class="title-line"><div class="stop-title">Empire Restaurant</div><div class="small">07:00 PM</div></div>
+      <div class="meta">BTM Layout, Bangalore  • Planned</div>
+      <div class="meta">Notes: Biryani, kebabs</div>
+      <div class="actions">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Empire+Restaurant+BTM+Layout,+Bangalore+Biryani,+kebabs" target="_blank">Open in Maps</a>
+        <a class="map-btn nav-btn" data-query="Empire Restaurant BTM Layout, Bangalore Biryani, kebabs">Start Navigation</a>
+        <a class="map-btn" href="https://waze.com/ul?&q=Empire%20Restaurant%20BTM%20Layout,%20Bangalore%20Biryani,%20kebabs" target="_blank">Open in Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="footer">Made for Android Auto use — large buttons, persistent progress (saved locally). Use "Clear Completed" to reset done items.</div>
+</div>
+<script src="/app.js"></script></body></html>

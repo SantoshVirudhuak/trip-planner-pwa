@@ -1,9 +1,9 @@
 
-const CACHE_NAME = 'trip-planner-full-v1';
+const CACHE_NAME = 'trip-planner-rich-v1';
 const ASSETS = [
   '/index.html',
   '/styles.css',
-  '/script.js',
+  '/app.js',
   '/manifest.json',
   '/icon-72x72.png',
   '/icon-96x96.png',
@@ -14,26 +14,10 @@ const ASSETS = [
   '/icon-512x512.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
-});
+self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        return caches.open(CACHE_NAME).then(cache => {
-          try { cache.put(event.request, response.clone()); } catch(e){}
-          return response;
-        });
-      }).catch(() => caches.match('/index.html'));
-    })
-  );
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(resp=>{ caches.open(CACHE_NAME).then(c=>{ try{ c.put(event.request, resp.clone()); }catch(e){} }); return resp; }).catch(()=>caches.match('/index.html'))));
 });
