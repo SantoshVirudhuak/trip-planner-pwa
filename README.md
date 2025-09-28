@@ -1,0 +1,1 @@
+Trip Planner PWA (Full) - generated from your Excel\n\nUpload all files to your GitHub repo root and enable GitHub Pages.\nETAs are disabled for now.
